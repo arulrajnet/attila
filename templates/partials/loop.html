@@ -13,7 +13,7 @@
 
     <article class="post">
         <div class="inner">
-            <div class="box post-box">
+          <div class="box post-box {% if loop.first %} first {% endif %}">
                 <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark" title="Permalink to {{ article.title|striptags }}">{{ article.title }}</a>
                 </h2>
                 <span class="post-meta">
@@ -46,7 +46,7 @@
             {% endif %}
 
                 {% if SHOW_COMMENTS_COUNT_IN_ARTICLE_SUMMARY|default(True) or SHOW_TAGS_IN_ARTICLE_SUMMARY|default(False) %}
-                <div class="post-excerpt">
+                <div class="post-tags-container">
                     {% if SHOW_COMMENTS_COUNT_IN_ARTICLE_SUMMARY|default(True) %}
                     {% include 'partials/comments_count.html' %}
                     {% endif %}
