@@ -2,24 +2,18 @@
 
 {% block title %}{{ SITENAME }} - Authors{% endblock title %}
 
-{% if HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% elif HEADER_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
+{% if SHOW_AUTHORS_COVER|default(False) %}
+  {% if HOME_COVER %}
+    {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
+      {% set selected_cover = HOME_COVER %}
+    {% elif HOME_COVER.startswith('/') %}
+      {% set selected_cover = SITEURL+HOME_COVER %}
+    {% else %}
+      {% set selected_cover = SITEURL+"/"+HOME_COVER %}
+    {% endif %}
+  {% elif HOME_COLOR %}
+    {% set selected_color = HOME_COLOR %}
   {% endif %}
-{% elif HOME_COVER %}
-  {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HOME_COVER %}
-  {% elif HOME_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HOME_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HOME_COVER %}
-  {% endif %}
-{% elif HEADER_COLOR %}
-  {% set selected_color = HEADER_COLOR %}
 {% endif %}
 
 {% block canonical_url %}<link href="{{ SITEURL }}/{{ AUTHORS_URL }}" rel="canonical" />{% endblock canonical_url %}
@@ -39,7 +33,7 @@
         <h1 class="post-title">{{ current_display_title }}</h1>
         {% if selected_cover %}
           <div class="post-cover cover">
-            {% if "image_process" is plugin_enabled %}
+            {% if "image_process" is plugin_enabled and not selected_cover.lower().endswith(".gif") %}
               <img class="image-process-large-photo" src="{{ selected_cover }}" alt="{{ current_title }}" />
             {% else %}
               <img src="{{ selected_cover }}" alt="{{ current_title }}" />
@@ -53,6 +47,7 @@
 {% endblock header %}
 
 {% block content %}
+  <main class="main-header">
     {% for author, articles in authors|sort %}
         {% set author_name = author.name | title  %}
         {% if AUTHOR_META and author.name.lower() in AUTHOR_META %}
@@ -74,4 +69,5 @@
       <hr>
       {% endif %}
     {% endfor %}
+  </main>
 {% endblock content %}
