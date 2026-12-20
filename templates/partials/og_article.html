@@ -1,94 +1,105 @@
 {# <!-- Choosing locale --> #}
 {% if OG_LOCALE %}
-  {% set default_locale = OG_LOCALE %}
+    {% set default_locale = OG_LOCALE %}
 {% else %}
-  {% set default_locale = 'en_US' %}
+    {% set default_locale = "en_US" %}
 {% endif %}
-
 {# <!-- Choosing cover image --> #}
 {% if article.og_image %}
-    {% if article.og_image|lower|truncate(4, True, '') == "http" %}
+    {% if article.og_image|lower|truncate(4, True, "") == "http" %}
         {% set selected_cover = article.og_image %}
-    {% elif article.og_image.startswith('/') %}
+    {% elif article.og_image.startswith("/") %}
         {% set selected_cover = SITEURL+article.og_image %}
     {% else %}
         {% set selected_cover = SITEURL+"/"+article.og_image %}
     {% endif %}
 {% elif article.cover %}
-    {% if article.cover|lower|truncate(4, True, '') == "http" %}
+    {% if article.cover|lower|truncate(4, True, "") == "http" %}
         {% set selected_cover = article.cover %}
-    {% elif article.cover.startswith('/') %}
+    {% elif article.cover.startswith("/") %}
         {% set selected_cover = SITEURL+article.cover %}
     {% else %}
         {% set selected_cover = SITEURL+"/"+article.cover %}
     {% endif %}
-{% elif HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% elif HEADER_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
-  {% endif %}
 {% elif HOME_COVER %}
-  {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HOME_COVER %}
-  {% elif HOME_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HOME_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HOME_COVER %}
-  {% endif %}
+    {% if HOME_COVER|lower|truncate(4, True, "") == "http" %}
+        {% set selected_cover = HOME_COVER %}
+    {% elif HOME_COVER.startswith("/") %}
+        {% set selected_cover = SITEURL+HOME_COVER %}
+    {% else %}
+        {% set selected_cover = SITEURL+"/"+HOME_COVER %}
+    {% endif %}
 {% else %}
-  {% set selected_cover = SITEURL+"/"+THEME_STATIC_DIR+"/images/home-bg.jpg" %}
+    {% set selected_cover = SITEURL+"/"+THEME_STATIC_DIR+"/images/post-bg.jpg" %}
 {% endif %}
-
 {# <!-- Choosing description --> #}
-{% if article.headline %}
-    {% set description = article.headline %}
-{% elif article.summary %}
+{% if article.summary %}
     {% set description = article.summary|striptags|truncate(140) %}
 {% endif %}
-
 <!-- Open Graph -->
 {% for admin in FACEBOOK_ADMINS %}
-  <meta property="fb:admins" content="{{ admin }}" />
+    <meta property="fb:admins" content="{{ admin }}" />
 {% endfor %}
-<meta prefix="og: http://ogp.me/ns#" property="og:site_name" content="{{ SITENAME }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="og:title" content="{{ article.title|striptags }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="og:description" content="{{ description }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="og:locale" content="{{ article.metadata.get('og_locale', default_locale) }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="og:url" content="{{ SITEURL }}/{{ article.url }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="og:type" content="article"/>
-<meta prefix="og: http://ogp.me/ns#" property="article:published_time" content="{{ article.date }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="article:modified_time" content="{{ article.modified }}"/>
-<meta prefix="og: http://ogp.me/ns#" property="article:author" content="{{ SITEURL }}/{{ article.author.url }}">
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:site_name"
+      content="{{ SITENAME }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:title"
+      content="{{ article.title|striptags }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:description"
+      content="{{ description }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:locale"
+      content="{{ article.metadata.get('og_locale', default_locale) }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:url"
+      content="{{ SITEURL }}/{{ article.url }}" />
+<meta prefix="og: http://ogp.me/ns#" property="og:type" content="article" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="article:published_time"
+      content="{{ article.date }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="article:modified_time"
+      content="{{ article.modified }}" />
+<meta prefix="og: http://ogp.me/ns#"
+      property="article:author"
+      content="{{ SITEURL }}/{{ article.author.url }}">
 {% for name,link in SOCIAL if name.lower() in ['facebook'] %}
-  <meta prefix="og: http://ogp.me/ns#" property="article:publisher" content="{{ link }}" />
+    <meta prefix="og: http://ogp.me/ns#"
+          property="article:publisher"
+          content="{{ link }}" />
 {% endfor %}
-<meta prefix="og: http://ogp.me/ns#" property="article:section" content="{{ article.category.name }}"/>
+<meta prefix="og: http://ogp.me/ns#"
+      property="article:section"
+      content="{{ article.category.name }}" />
 {% for tag in article.tags %}
-<meta prefix="og: http://ogp.me/ns#" property="article:tag" content="{{ tag.name }}"/>
+    <meta prefix="og: http://ogp.me/ns#"
+          property="article:tag"
+          content="{{ tag.name }}" />
 {% endfor %}
-<meta prefix="og: http://ogp.me/ns#" property="og:image" content="{{ selected_cover }}">
-
+<meta prefix="og: http://ogp.me/ns#"
+      property="og:image"
+      content="{{ selected_cover }}">
 <!-- Twitter Card -->
 {% for name,link in SOCIAL if name.lower() in ['twitter'] %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
+    <meta name="twitter:site"
+          content="@{{ link|replace('http://', 'https://')|replace('https://twitter.com/', '') }}">
     <meta name="twitter:title" content="{{ article.title }}">
     <meta name="twitter:url" content="{{ SITEURL }}/{{ article.url }}">
-
     {% if article.twitter_image %}
-        {% if article.twitter_image|lower|truncate(4, True, '') == "http" %}
+        {% if article.twitter_image|lower|truncate(4, True, "") == "http" %}
             <meta name="twitter:image:src" content="{{ article.twitter_image }}">
-        {% elif article.twitter_image.startswith('/') %}
-            <meta name="twitter:image:src" content="{{ SITEURL }}{{ article.twitter_image }}">
+        {% elif article.twitter_image.startswith("/") %}
+            <meta name="twitter:image:src"
+                  content="{{ SITEURL }}{{ article.twitter_image }}">
         {% else %}
-            <meta name="twitter:image:src" content="{{ SITEURL }}/{{ article.twitter_image }}">
+            <meta name="twitter:image:src"
+                  content="{{ SITEURL }}/{{ article.twitter_image }}">
         {% endif %}
     {% else %}
         <meta name="twitter:image:src" content="{{ selected_cover }}">
     {% endif %}
-
-      <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:description" content="{{ description }}">
 {% endfor %}
