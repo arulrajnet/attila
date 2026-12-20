@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block head %}
+    {{ super() }}
+    {% if description %}
+        <meta name="description" content="{{ description }}">
+    {% elif page.summary %}
+        <meta name="description"
+              content="{{ page.summary|striptags|truncate(140) }}">
+    {% else %}
+        <meta name="description" content="{{ SITE_DESCRIPTION }}">
+    {% endif %}
+    {% include "partials/og.html" %}
+    {% include "partials/jsonld.html" %}
+{% endblock head %}
+{% block title %}Search – {{ SITENAME }}{% endblock %}
+{% block content %}
+    <article class="post page search-page">
+        <header class="post-header">
+            <div class="inner">
+                <h1 class="post-title">Search</h1>
+                <div class="post-meta">Search every post and page on this site.</div>
+            </div>
+        </header>
+        <section class="search-section">
+            <div class="inner">
+                <div class="stork-wrapper">
+                    <input data-stork="sitesearch"
+                           class="stork-input"
+                           type="text"
+                           placeholder="Search…"
+                           autocomplete="off"
+                           autofocus
+                           aria-label="Search">
+                    <div data-stork="sitesearch-output" class="stork-output"></div>
+                </div>
+                <noscript>
+                    <p>Search needs JavaScript to be enabled.</p>
+                </noscript>
+            </div>
+        </section>
+    </article>
+    <link rel="stylesheet"
+          href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/stork.css">
+    <link rel="stylesheet"
+          href="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/css/stork-dark.css">
+    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/stork.min.js"></script>
+    <script>
+  stork.initialize("{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/stork.wasm");
+  stork.downloadIndex("sitesearch", "{{ SITEURL }}/search-index.st");
+  stork.attach("sitesearch");
+    </script>
+{% endblock %}
