@@ -31,6 +31,7 @@ Demo blog https://github.com/arulrajnet/attila-demo[source code]
 [[install]]
 == Install
 
+
 === Using Pip
 
 [source,bash]
@@ -47,10 +48,28 @@ import attila
 THEME = attila.get_path()
 ----
 
+=== Using local folder
+If you want stability ir plan to edit any style or template you will need to host the template locally and maintain it updated manually.
+There are two way to do it, select which is more comfortable for your set up:
+
+Clone the repository in your project repo into a `themes` folder
+[source,bash]
+----
+cd <project_path>
+git clone https://github.com/arulrajnet/attila.git ./themes/attila
+----
+
+Use the theme:
+[source,python]
+----
+THEME = "themes/attila"
+----
+
+
+
 === Using pelican-themes
 
-
-The recommend way to install is using pelican-themes command.
+The recommend way to install for development is using pelican-themes command.
 
 * Download latest zip from
 https://github.com/arulrajnet/attila/releases[release]
@@ -59,6 +78,27 @@ https://github.com/arulrajnet/attila/releases[release]
 folder name
 * Now list all themes `sudo pelican-themes -l`
 * Use that theme name in your pelicanconf.py
+
+==== Using symlimk
+
+Is possible to create a symlink and edit the theme in our project repository.
+
+1. Download the source code as described previously and unzip.
+2. Move the theme to a fodler `mkdir themes && mv attila themes/`
+3. Create symlink and list themes
+4. Use the theme name in the pelicanconf.py
+
+[source,bash]
+----
+pelican-themes -s themes/attila
+pelican-themes -vl
+----
+
+[source,python]
+----
+THEME = "attila"
+----
+
 
 [[features]]
 == Features
