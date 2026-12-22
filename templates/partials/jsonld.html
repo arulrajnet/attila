@@ -1,15 +1,14 @@
 {# <!-- Choosing cover image --> #}
-{% if HEADER_COVER %}
-  {% set default_cover = SITEURL+"/"+HEADER_COVER %}
+{% if HOME_COVER %}
+    {% set default_cover = SITEURL+"/"+HOME_COVER %}
 {% else %}
-  {% set default_cover = SITEURL+"/"+THEME_STATIC_DIR+"/images/home-bg.jpg" %}
+    {% set default_cover = SITEURL+"/"+THEME_STATIC_DIR+"/images/home-bg.jpg" %}
 {% endif %}
-
 {# <!-- Choosing description --> #}
-{% if SITESUBTITLE %}
-    {% set description = SITESUBTITLE %}
+{% if SITE_DESCRIPTION %}
+    {% set description = SITE_DESCRIPTION %}
 {% else %}
-    {% set description = 'View the blog.' %}
+    {% set description = "View the blog." %}
 {% endif %}
 <script type="application/ld+json">
 {

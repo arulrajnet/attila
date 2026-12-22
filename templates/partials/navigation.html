@@ -1,18 +1,20 @@
 <div class="nav-header">
-  <nav class="nav-wrapper" aria-label="Main">
-      {% if SITE_LOGO %}
-      <span class="logo">
-        <a href="{{ SITEURL }}" title="Home"><img src="{{SITE_LOGO}}" alt="Blog Logo" /></a>
-      </span>
-      {% endif %}
-      {% include 'partials/navigation-items.html' %}
-  </nav>
-
-  <div class="nav-wrapper-control">
-    <div class="inner">
-      <a class="nav-menu" role="button"><i class="icon icon-menu" aria-hidden="true"></i>Menu</a>
-      <a class="nav-search" title="Search" role="button" style="display: none;"><i class="icon icon-search" aria-hidden="true"></i></a>
+    <nav class="nav-wrapper" aria-label="Main">
+        {% if SITE_LOGO %}
+            <span class="logo">
+                <a href="{{ SITEURL }}" title="Home">
+                    <img src="{{ SITE_LOGO }}" alt="Blog Logo" />
+                </a>
+            </span>
+        {% endif %}
+        {% include "partials/navigation-items.html" %}
+    </nav>
+    <div class="nav-wrapper-control">
+        <div class="inner" aria-label="Toggle mobile menu" title="Toggle">
+            <a class="nav-menu"
+               role="button"><iconify-icon icon="iconoir:menu" noobserver></iconify-icon></iconify-icon>Menu</a>
+            <li class="nav-search nav-search--mobile">{% include "partials/search_button.html" %}</li>
+        </div>
     </div>
-  </div>
 </div>
 <div class="nav-close" role="button" aria-label="Close"></div>

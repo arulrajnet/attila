@@ -1,66 +1,52 @@
 {% extends "base.html" %}
-
 {% block head %}
     {{ super() }}
-    {% include 'partials/og.html' %}
-    {% include 'partials/jsonld.html' %}
-{% endblock %}
-
-{% if HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% elif HEADER_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
-  {% endif %}
-{% elif HOME_COVER %}
-  {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HOME_COVER %}
-  {% elif HOME_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HOME_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HOME_COVER %}
-  {% endif %}
-{% elif HEADER_COLOR %}
-  {% set selected_color = HEADER_COLOR %}
-{% elif HOME_COLOR %}
-  {% set selected_color = HOME_COLOR %}
+    {% include "partials/og.html" %}
+    {% include "partials/jsonld.html" %}
+{% endblock head %}
+{% if not selected_cover %}
+    {% if HOME_COVER %}
+        {% if HOME_COVER|lower|truncate(4, True, "") == "http" %}
+            {% set selected_cover = HOME_COVER %}
+        {% elif HOME_COVER.startswith("/") %}
+            {% set selected_cover = SITEURL+HOME_COVER %}
+        {% else %}
+            {% set selected_cover = SITEURL+"/"+HOME_COVER %}
+        {% endif %}
+    {% elif HOME_COLOR %}
+        {% set selected_color = HOME_COLOR %}
+    {% endif %}
 {% endif %}
-
 {% block header %}
     <!-- Page Header -->
     <!-- Set your background image for this header on the line below. -->
     <header class="blog-header {% if selected_cover or selected_color %} has-cover {% endif %}">
-      <div class="inner">
-        <div class="box blog-box">
-          <h1 class="blog-name">{{ SITENAME }}</h1>
-          {% if SITESUBTITLE %}
-          <span class="blog-description">{{ SITESUBTITLE }}</span>
-          {% endif %}
-        </div>
-
-        {% if selected_cover %}
-          <div class="blog-cover cover">
-            {% if "image_process" is plugin_enabled %}
-              <img class="image-process-large-photo" src="{{ selected_cover }}" alt="{{ current_title }}" />
-            {% else %}
-              <img src="{{ selected_cover }}" alt="{{ current_title }}" />
-            {% endif %}
-          </div>
-        {% elif selected_color %}
-          <div class="blog-cover cover" style="background-color: {{ selected_color }}">
-        {% endif %}
-      </div>
+        <div class="inner">
+            <div class="box blog-box">
+                <h1 class="blog-name">{{ SITENAME }}</h1>
+                {% if SITESUBTITLE %}
+                    <span class="blog-description">{{ SITESUBTITLE }}</span>
+                {% endif %}
+            </div>
+            {% if selected_cover %}
+                <div class="blog-cover cover">
+                    {% if "image_process" is plugin_enabled and not selected_cover.lower().endswith(".gif") %}
+                        <img class="image-process-large-photo"
+                             src="{{ selected_cover }}"
+                             alt="{{ current_title }}" />
+                    {% else %}
+                        <img src="{{ selected_cover }}" alt="{{ current_title }}" />
+                    {% endif %}
+                </div>
+            {% elif selected_color %}
+                <div class="blog-cover cover"
+                     style="background-color: {{ selected_color }}">{% endif %}</div>
     </header>
-
 {% endblock header %}
-
 {% block content %}
-
-<div id="index" class="container">
-  <main class="content" role="main">
-    {% include "partials/loop.html" %}
-  </main>
-</div>
+    <div id="index" class="container">
+        <main class="content" role="main">
+            {% include "partials/loop.html" %}
+        </main>
+    </div>
 {% endblock content %}

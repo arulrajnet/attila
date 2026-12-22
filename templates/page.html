@@ -1,87 +1,90 @@
-{% extends "index.html" %}
-
+{% extends "base.html" %}
 {% block title %}{{ page.title }}{% endblock title %}
-
 {% block canonical_url %}
-<link href="{{ SITEURL }}/{{ page.url }}" rel="canonical" />
+    <link href="{{ SITEURL }}/{{ page.url }}" rel="canonical" />
 {% endblock canonical_url %}
-
+{% block head %}
+    {{ super() }}
+    {% if description %}
+        <meta name="description" content="{{ description }}">
+    {% elif page.summary %}
+        <meta name="description"
+              content="{{ page.summary|striptags|truncate(140) }}">
+    {% else %}
+        <meta name="description" content="{{ SITE_DESCRIPTION }}">
+    {% endif %}
+    {% include "partials/og.html" %}
+    {% include "partials/jsonld.html" %}
+{% endblock head %}
 {# <!-- Choosing cover image --> #}
 {% if page.cover %}
-  {% if page.cover|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = page.cover %}
-  {% elif page.cover.startswith('/') %}
-    {% set selected_cover = SITEURL+page.cover %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+page.cover %}
-  {% endif %}
+    {% if page.cover|lower|truncate(4, True, "") == "http" %}
+        {% set selected_cover = page.cover %}
+    {% elif page.cover.startswith("/") %}
+        {% set selected_cover = SITEURL+page.cover %}
+    {% elif page.cover == "null" %}
+        {% set selected_cover = page.cover %}
+    {% else %}
+        {% set selected_cover = SITEURL+"/"+page.cover %}
+    {% endif %}
 {% elif page.og_image %}
-  {% if page.og_image|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = page.og_image %}
-  {% elif page.og_image.startswith('/') %}
-    {% set selected_cover = SITEURL+page.og_image %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+page.og_image %}
-  {% endif %}
-{% elif HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% elif HEADER_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
-  {% endif %}
-{% elif HOME_COVER %}
-  {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HOME_COVER %}
-  {% elif HOME_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HOME_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HOME_COVER %}
-  {% endif %}
+    {% if page.og_image|lower|truncate(4, True, "") == "http" %}
+        {% set selected_cover = page.og_image %}
+    {% elif page.og_image.startswith("/") %}
+        {% set selected_cover = SITEURL+page.og_image %}
+    {% else %}
+        {% set selected_cover = SITEURL+"/"+page.og_image %}
+    {% endif %}
 {% elif page.color %}
-  {% set selected_color = page.color %}
-{% elif HEADER_COLOR %}
-  {% set selected_color = HEADER_COLOR %}
+    {% set selected_color = page.color %}
+{% elif HOME_COVER %}
+    {% if HOME_COVER|lower|truncate(4, True, "") == "http" %}
+        {% set selected_cover = HOME_COVER %}
+    {% elif HOME_COVER.startswith("/") %}
+        {% set selected_cover = SITEURL+HOME_COVER %}
+    {% else %}
+        {% set selected_cover = SITEURL+"/"+HOME_COVER %}
+    {% endif %}
+{% elif HOME_COLOR %}
+    {% set selected_color = HOME_COLOR %}
 {% endif %}
-
 {% block header %}
     <!-- Page Header -->
     <!-- Set your background image for this header on the line below. -->
-    <header class="post-header {% if selected_cover or selected_color %} has-cover {% endif %}">
-      <div class="inner">
-        <h1 class="post-title">{{ current_title }}</h1>
-        {% if selected_cover %}
-          <div class="post-cover cover">
-            {% if "image_process" is plugin_enabled %}
-              <img class="image-process-large-photo" src="{{ selected_cover }}" alt="{{ current_title }}" />
-            {% else %}
-              <img src="{{ selected_cover }}" alt="{{ current_title }}" />
+    <header class="post-header {% if (selected_cover and selected_cover != "null") or selected_color %} has-cover {% endif %}">
+        <div class="inner">
+            <h1 class="post-title">{{ current_title }}</h1>
+            {% if selected_cover and selected_cover != "null" %}
+                <div class="post-cover cover">
+                    {% if "image_process" is plugin_enabled and not selected_cover.lower().endswith(".gif") %}
+                        <img class="image-process-large-photo"
+                             src="{{ selected_cover }}"
+                             alt="{{ current_title }}" />
+                    {% else %}
+                        <img src="{{ selected_cover }}" alt="{{ current_title }}" />
+                    {% endif %}
+                </div>
+            {% elif selected_color %}
+                <div class="post-cover cover"
+                     style="background-color: {{ selected_color }}">
             {% endif %}
-          </div>
-        {% elif selected_color %}
-          <div class="post-cover cover" style="background-color: {{ selected_color }}">
-        {% endif %}
-    </header>
+        </header>
 {% endblock header %}
-
 {% block content %}
-  <!-- Post content -->
-  <main class="content" role="main">
-      <article class="post">
-      <div class="inner">
-          <section class="post-content">
-              {{page.content}}
-          </section>
-      </div>
-      </article>
-  </main>
+    <!-- Post content -->
+    <main class="content" role="main">
+        <article class="post">
+            <div class="inner">
+                <section class="post-content">
+                    {{ page.content }}
+                </section>
+            </div>
+        </article>
+    </main>
 {% endblock content %}
-
-
 {% block scripts %}
-{{ super() }}
-<script>
+    {{ super() }}
+    <script>
   $(document).ready(function () {
     var viewport = $(window);
     var post = $('.post-content');
@@ -119,5 +122,5 @@
 
     codestylingWithoutLineNumbers();
   });
-</script>
+    </script>
 {% endblock %}

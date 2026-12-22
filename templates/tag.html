@@ -23,14 +23,6 @@
   {% endif %}
 {% elif tag_color %}
   {% set selected_color = tag_color %}
-{% elif HEADER_COVER %}
-  {% if HEADER_COVER|lower|truncate(4, True, '') == "http" %}
-    {% set selected_cover = HEADER_COVER %}
-  {% elif HEADER_COVER.startswith('/') %}
-    {% set selected_cover = SITEURL+HEADER_COVER %}
-  {% else %}
-    {% set selected_cover = SITEURL+"/"+HEADER_COVER %}
-  {% endif %}
 {% elif HOME_COVER %}
   {% if HOME_COVER|lower|truncate(4, True, '') == "http" %}
     {% set selected_cover = HOME_COVER %}
@@ -39,8 +31,8 @@
   {% else %}
     {% set selected_cover = SITEURL+"/"+HOME_COVER %}
   {% endif %}
-{% elif HEADER_COLOR %}
-  {% set selected_color = HEADER_COLOR %}
+{% elif HOME_COLOR %}
+  {% set selected_color = HOME_COLOR %}
 {% endif %}
 
 {% block canonical_url %}<link href="{{ SITEURL }}/{{tag.url}}" rel="canonical" />{% endblock canonical_url %}
@@ -69,7 +61,7 @@
 
         {% if selected_cover %}
           <div class="blog-cover cover">
-            {% if "image_process" is plugin_enabled %}
+            {% if "image_process" is plugin_enabled and not selected_cover.lower().endswith(".gif") %}
               <img class="image-process-large-photo" src="{{ selected_cover }}" alt="{{ current_title }}" />
             {% else %}
               <img src="{{ selected_cover }}" alt="{{ current_title }}" />

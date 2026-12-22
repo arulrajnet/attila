@@ -31,6 +31,7 @@ Demo blog https://github.com/arulrajnet/attila-demo[source code]
 [[install]]
 == Install
 
+
 === Using Pip
 
 [source,bash]
@@ -47,10 +48,28 @@ import attila
 THEME = attila.get_path()
 ----
 
+=== Using local folder
+If you want stability ir plan to edit any style or template you will need to host the template locally and maintain it updated manually.
+There are two way to do it, select which is more comfortable for your set up:
+
+Clone the repository in your project repo into a `themes` folder
+[source,bash]
+----
+cd <project_path>
+git clone https://github.com/arulrajnet/attila.git ./themes/attila
+----
+
+Use the theme:
+[source,python]
+----
+THEME = "themes/attila"
+----
+
+
+
 === Using pelican-themes
 
-
-The recommend way to install is using pelican-themes command.
+The recommend way to install for development is using pelican-themes command.
 
 * Download latest zip from
 https://github.com/arulrajnet/attila/releases[release]
@@ -59,6 +78,27 @@ https://github.com/arulrajnet/attila/releases[release]
 folder name
 * Now list all themes `sudo pelican-themes -l`
 * Use that theme name in your pelicanconf.py
+
+==== Using symlimk
+
+Is possible to create a symlink and edit the theme in our project repository.
+
+1. Download the source code as described previously and unzip.
+2. Move the theme to a fodler `mkdir themes && mv attila themes/`
+3. Create symlink and list themes
+4. Use the theme name in the pelicanconf.py
+
+[source,bash]
+----
+pelican-themes -s themes/attila
+pelican-themes -vl
+----
+
+[source,python]
+----
+THEME = "attila"
+----
+
 
 [[features]]
 == Features
@@ -316,13 +356,13 @@ MENUITEMS = (('Home', '/'),
 
 * To customize header color to articles, insert the metadata `color`.
 * To customize header cover to articles, insert the metadata `cover`,
-otherwise `og_image` or `HEADER_COVER` will be used.
+otherwise `og_image` or `HOME_COVER` will be used.
 * To customize OpenGraph images, insert the metadata `og_image`,
-otherwise `cover`, `HEADER_COVER` or a
+otherwise `cover`, `HOME_COVER` or a
 https://github.com/arulrajnet/attila/blob/master/static/images/post-bg.jpg[default
 image] from theme will be used.
 * To customize Twitter card images, insert the metadata `twitter_image`,
-otherwise `header_cover`, `HEADER_COVER` or a default image from theme
+otherwise `home_cover`, `HOME_COVER` or a default image from theme
 will be used. Twitter cards will be generated automatically if the
 `twitter` account is configured in `SOCIAL`!
 
@@ -359,6 +399,41 @@ index.html instead of summary. Default is `False`.
 * Set `SHOW_PAGES_ON_MENU` to `True` to show the each page as separate menu item. Default is `True`.
 * Set `SHOW_SITESUBTITLE_IN_HTML_TITLE` to `True` to show the site description (Set using variable `SITESUBTITLE`) after site name. Default is `False`.
 * Set `SHOW_TAGS_IN_ARTICLE_SUMMARY` to `True` to show the tags in article summary. Default is `False`.
+
+[[search]]
+== Search
+Attila theme come with pelican-search implementation ready to use with templates for the `search-button` and `search.html` pages. 
+With all the css and js downloaded locally, though you can follow official documentation and make use of a CDN https://github.com/pelican-plugins/search#static-assets--option-1-use-cdn
+
+*It won't work out of the box, you'll need to follow the installation steps https://github.com/pelican-plugins/search#installation and 
+1. Download the stork binary for ur system https://stork-search.net/docs/install
+2. Verify it's working and available for running `stork --version`
+3. Install `pelican-search`
+
+
+// TODO- Change the link when deployed in attila-demo https://attila.demo.arulraj.net/
+You can check the styles and functionality in https://spartack.codeberg.page/search/
+
+[NOTE]
+====
+The last version  of stork tested is *1.6.0*
+====
+
+[[deployment]]
+== Deployment
+
+=== Forgejo Actions/Codeberg Pages
+Available in this repo the workflows necessary to deploy your project in https://docs.codeberg.org/codeberg-pages/[Codeberg Pages] or any other Forgejo instance.
+
+`.forgejo/workflows/deploy.yml`
+
+*Before deploying you will need to copy the stork binary to the folder `.tools` from your local machine*.
+It's the best for usability and speed, because otherwise you will need to download the binary in every deployment, what consume too much time.
+
+
+=== Github Actions
+
+TODO
 
 [[development]]
 == Development

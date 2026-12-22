@@ -1,0 +1,534 @@
+:root {
+  --stork-border-color: hsl(0, 0%, 65%);
+  --stork-background-color: hsla(0, 0%, 97%, 1);
+  --stork-font-family: inherit;
+  --stork-size-multiplier: 1;
+  --stork-accent-color: hsl(210, 72%, 45%);
+
+  --stork-input-width: 100%;
+  --stork-input-border-radius: 8px;
+  --stork-input-text-color: black;
+  --stork-input-shadow: 1;
+
+  --stork-results-width: 100%;
+  --stork-results-border-radius: 4px;
+  --stork-results-shadow: 1;
+  --stork-results-hover-color: hsl(210, 65%, 75%);
+  --stork-results-title-color: black;
+  --stork-results-excerpt-color: black;
+  --stork-results-highlight-color: rgb(245, 230, 26);
+  --stork-results-border-color: var(--stork-border-color);
+}
+
+.stork-wrapper {
+  position: relative;
+  font-family: var(--stork-font-family);
+  box-sizing: border-box;
+  font-size: 1em * var(--stork-size-multiplier);
+}
+
+.stork-wrapper *,
+.stork-wrapper *:before,
+.stork-wrapper *:after {
+  box-sizing: border-box;
+}
+
+.stork-input {
+  width: var(--stork-input-width);
+  height: 2.4em;
+  font-size: 1em;
+  padding: 0.4em 0.8em;
+  position: relative;
+  box-shadow: inset 0 0.1em 0.3em
+    hsla(0, 0%, 0%, calc(var(--stork-input-shadow) * 0.25));
+  border: 1px solid var(--stork-border-color);
+  border-radius: var(--stork-input-border-radius);
+  background-color: var(--stork-background-color);
+  color: var(--stork-input-text-color);
+  font-family: var(--stork-font-family);
+}
+
+.stork-input:focus {
+  outline: none;
+}
+
+.stork-progress {
+  position: absolute;
+  display: block;
+  content: "";
+  bottom: 1px;
+  background-color: var(--stork-accent-color);
+  box-shadow: 0 0 8px var(--stork-accent-color);
+  height: 1px;
+  transition: width 0.25s ease, opacity 0.4s ease 0.4s;
+}
+
+.stork-output {
+  position: absolute;
+  width: var(--stork-results-width);
+  margin-top: 0.5em;
+  border-radius: var(--stork-results-border-radius);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  color: var(--stork-results-title-color);
+  font-weight: 400;
+  font-family: var(--stork-font-family);
+}
+
+.stork-attribution a:link,
+.stork-attribution a:visited {
+  color: var(--stork-accent-color);
+}
+
+.stork-output-visible {
+  border: 1px solid var(--stork-border-color);
+  box-shadow: 0px 0px 2.2px
+      rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.02)),
+    0px 0px 5.3px rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.028)),
+    0px 0px 10px rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.035)),
+    0px 0px 17.9px rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.042)),
+    0px 0px 33.4px rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.05)),
+    0px 0px 80px rgba(0, 0, 0, calc(var(--stork-results-shadow) * 0.07));
+  background: var(--stork-background-color);
+}
+
+.stork-message {
+  width: 100%;
+  padding: 0.5em 1em;
+  color: var(--stork-results-title-color);
+}
+
+.stork-attribution {
+  width: 100%;
+  padding: 0.5em 1em;
+  font-size: 0.8em;
+  color: var(--stork-results-title-color);
+}
+
+.stork-results {
+  margin: 0;
+  padding: 0.25em 0;
+  width: 100%;
+  list-style-type: none;
+  max-height: 25em;
+  overflow-y: scroll;
+  border-top: 1px solid var(--stork-border-color);
+  border-bottom: 1px solid var(--stork-border-color);
+  box-shadow: inset 0em 0.7em 0.7em -0.7em hsla(0, 0%, 0%, calc(var(
+              --stork-results-shadow
+            ) * 0.34)),
+    inset 0em -0.7em 0.7em -0.7em
+      hsl(0, 0%, 0%, calc(var(--stork-results-shadow) * 0.34));
+}
+
+.stork-result:not(:last-child) {
+  border-bottom: 1px solid var(--stork-results-border-color);
+}
+
+.stork-result.selected {
+  background: var(--stork-results-hover-color);
+}
+
+.stork-result a:link {
+  padding: 1em;
+  display: block;
+  color: currentcolor;
+  text-decoration: none;
+}
+
+.stork-result p {
+  margin: 0;
+}
+
+.stork-title {
+  font-weight: bold;
+  font-size: 0.95em;
+  margin: 0 0 0.75em 0;
+  color: var(--stork-results-title-color);
+
+  /* Flexbox container for the title and the score, when debugging */
+  display: flex;
+  justify-content: space-between;
+}
+
+.stork-excerpt {
+  font-size: 0.8em;
+  line-height: 1;
+  margin: 0;
+  color: var(--stork-results-excerpt-color);
+
+  /* Flexbox container for the title and the score, when debugging */
+  display: flex;
+  justify-content: space-between;
+}
+
+.stork-excerpt:not(:last-of-type) {
+  margin-bottom: 0.6em;
+}
+
+.stork-highlight {
+  background-color: var(--stork-results-highlight-color);
+  padding: 0 0.1em;
+}
+
+.stork-error {
+  outline: 2px solid hsl(0, 89%, 46%);
+}
+
+.stork-close-button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 0.3em 0.4em;
+  height: 1.5em;
+  width: 1.5em;
+  padding: 0px;
+  background: linear-gradient(
+    to bottom,
+    hsl(0, 0%, 85%) 0%,
+    hsl(0, 0%, 75%) 100%
+  );
+  border: 1px solid hsla(0, 0%, 50%, 0.8);
+  font-size: 1.1em;
+  color: hsl(0, 0%, 45%);
+  border-radius: 15%;
+  line-height: 1;
+}
+
+.stork-close-button svg {
+  width: 0.8em;
+  position: relative;
+  top: 1px;
+}
+
+.stork-close-button:hover {
+  background: hsla(0, 0%, 70%);
+  cursor: pointer;
+}
+
+.stork-close-button:active {
+  background: hsla(0, 0%, 65%);
+}
+
+
+/* ==========================================================================
+   Stork search (pelican-search) - styled to match Attila
+   Uses the theme's own variables, so light/dark follows the theme
+   automatically (prefers-color-scheme and the .theme-dark / .theme-light
+   switch). Every rule is prefixed with .stork-wrapper so it beats
+   stork.css and the theme's .post-content input/link rules.
+   ========================================================================== */
+
+.stork-wrapper {
+    --stork-border-color: var(--color-background-contrast);
+    --stork-background-color: var(--color-background-main);
+    --stork-accent-color: var(--color-primary);
+    --stork-input-text-color: var(--color-content-lead);
+    --stork-results-hover-color: var(--color-background-secondary);
+    --stork-results-title-color: var(--color-content-lead);
+    --stork-results-excerpt-color: var(--color-content-secondary);
+    --stork-results-highlight-color: var(--color-primary-active);
+    --stork-results-border-color: var(--color-background-contrast);
+
+    position: relative;
+    width: 100%;
+    max-width: 80rem;
+    margin: 2rem auto 4rem;
+    font-family: var(--font-primary);
+    box-sizing: border-box
+}
+
+.stork-wrapper *,
+.stork-wrapper *:before,
+.stork-wrapper *:after {
+    box-sizing: border-box
+}
+
+/* ---- Search input ---- */
+
+.stork-wrapper input.stork-input {
+    display: block;
+    width: 100%;
+    height: 6rem;
+    margin: 0;
+    padding: 0 5.6rem 0 5.4rem;
+    font-family: var(--font-primary);
+    font-size: 2em;
+    line-height: 6rem;
+    color: var(--color-content-lead);
+    background-color: var(--color-background-secondary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23909499' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 1.8rem center;
+    background-size: 2.2rem;
+    border: 1px solid var(--color-background-contrast);
+    border-radius: 4rem;
+    box-shadow: none;
+    outline: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color ease-out 0.2s, box-shadow ease-out 0.2s, background-color ease-out 0.2s
+}
+
+.stork-wrapper input.stork-input::placeholder {
+    color: var(--color-content-secondary);
+    opacity: 0.8
+}
+
+.stork-wrapper input.stork-input:hover {
+    border-color: var(--color-content-secondary)
+}
+
+.stork-wrapper input.stork-input:focus {
+    background-color: var(--color-background-main);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18)
+}
+
+/* Clear (x) button inside the input */
+.stork-wrapper .stork-close-button {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.6rem;
+    bottom: auto;
+    width: 3rem;
+    height: 3rem;
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 3rem;
+    text-align: center;
+    color: var(--color-background-main);
+    background: var(--color-content-secondary);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background ease-out 0.2s
+}
+
+.stork-wrapper .stork-close-button:hover,
+.stork-wrapper .stork-close-button:focus {
+    background: var(--color-content-main)
+}
+
+/* Loading bar along the bottom edge of the input.
+   stork.css pins it to the bottom of the wrapper, which is now the bottom of the
+   results too, so it is placed from the top instead (input height = 6rem). */
+.stork-wrapper .stork-progress {
+    top: calc(6rem - 2px);
+    bottom: auto;
+    left: 2.4rem;
+    max-width: calc(100% - 4.8rem);
+    height: 2px;
+    background: var(--color-primary);
+    border-radius: 2px;
+    box-shadow: 0 0 8px var(--color-primary);
+    pointer-events: none
+}
+
+/* ---- Output area ---- */
+
+/* stork.css makes the output a floating dropdown; here it is part of the page */
+.stork-wrapper .stork-output {
+    position: static;
+    width: 100%;
+    max-height: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none
+}
+
+/* "12 results" / "Type to search" */
+.stork-wrapper .stork-message {
+    margin: 0 0 1.2rem;
+    padding: 0 0.4rem;
+    font-size: 1.4em;
+    line-height: 2rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-content-secondary);
+    background: transparent
+}
+
+/* ---- Result list: one card per result ---- */
+
+.stork-wrapper .stork-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    list-style: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none
+}
+
+.stork-wrapper .stork-result {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--color-background-main);
+    border: 1px solid var(--color-background-contrast);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color ease-out 0.2s, background ease-out 0.2s, transform ease-out 0.2s, box-shadow ease-out 0.2s
+}
+
+.stork-wrapper .stork-result:not(:last-child) {
+    border-bottom: 1px solid var(--color-background-contrast)
+}
+
+.stork-wrapper .stork-result:hover,
+.stork-wrapper .stork-result.selected {
+    background: var(--color-background-secondary);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25)
+}
+
+/* Result link (beats .post-content a underline) */
+.stork-wrapper .stork-result a,
+.stork-wrapper .stork-result a:link,
+.stork-wrapper .stork-result a:visited {
+    display: block;
+    padding: 2rem 2.4rem;
+    color: inherit;
+    font-weight: 400;
+    text-decoration: none;
+    box-shadow: none
+}
+
+.stork-wrapper .stork-result a:hover,
+.stork-wrapper .stork-result a:focus {
+    box-shadow: none
+}
+
+.stork-wrapper .stork-result a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px
+}
+
+.stork-wrapper .stork-result p {
+    margin: 0
+}
+
+/* Title */
+.stork-wrapper .stork-title {
+    margin: 0 0 0.8rem;
+    font-family: var(--font-primary);
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.3em;
+    color: var(--color-content-lead)
+}
+
+.stork-wrapper .stork-result:hover .stork-title,
+.stork-wrapper .stork-result.selected .stork-title {
+    color: var(--color-primary-active)
+}
+
+.stork-wrapper .stork-title-link {
+    color: inherit
+}
+
+/* Excerpt (serif, like the theme's own search results) */
+.stork-wrapper .stork-excerpt-container {
+    margin: 0;
+    padding: 0
+}
+
+.stork-wrapper .stork-excerpt {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-size: 1.4em;
+    line-height: 2em;
+    color: var(--color-content-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.stork-wrapper .stork-excerpt:not(:last-child) {
+    margin-bottom: 0.6rem
+}
+
+/* Matched words */
+.stork-wrapper .stork-highlight,
+.stork-wrapper mark.stork-highlight {
+    padding: 0.1em 0.25em;
+    color: var(--color-primary-active);
+    font-weight: 500;
+    background: rgba(59, 130, 246, 0.14);
+    border-radius: 3px
+}
+
+/* "Powered by Stork" */
+.stork-wrapper .stork-attribution {
+    margin: 1.6rem 0 0;
+    padding: 0;
+    font-size: 1.2em;
+    text-align: right;
+    color: var(--color-content-secondary);
+    opacity: 0.7
+}
+
+.stork-wrapper .stork-attribution a,
+.stork-wrapper .stork-attribution a:link,
+.stork-wrapper .stork-attribution a:visited {
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+    box-shadow: none
+}
+
+/* ---- Small screens ---- */
+
+@media only screen and (max-width: 640px) {
+    .stork-wrapper {
+        margin: 1rem auto 3rem
+    }
+
+    .stork-wrapper input.stork-input {
+        height: 5.2rem;
+        padding: 0 4.8rem 0 4.6rem;
+        font-size: 1.6em; /* >= 16px so iOS does not zoom on focus */
+        line-height: 5.2rem;
+        background-position: 1.4rem center;
+        background-size: 2rem
+    }
+
+    .stork-wrapper .stork-close-button {
+        top: 1.1rem;
+        right: 1.2rem
+    }
+
+    .stork-wrapper .stork-progress {
+        top: calc(5.2rem - 2px);
+        left: 2rem;
+        max-width: calc(100% - 4rem)
+    }
+
+    .stork-wrapper .stork-result a,
+    .stork-wrapper .stork-result a:link,
+    .stork-wrapper .stork-result a:visited {
+        padding: 1.6rem
+    }
+
+    .stork-wrapper .stork-title {
+        font-size: 1.9em
+    }
+
+    .stork-wrapper .stork-excerpt {
+        font-size: 1.3em;
+        -webkit-line-clamp: 4
+    }
+}

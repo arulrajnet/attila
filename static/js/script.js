@@ -1,7 +1,7 @@
 jQuery(function($) {
 
-  var html = $('html');
-  var viewport = $(window);
+  let html = $('html');
+  let viewport = $(window);
 
 /* ==========================================================================
    Menu
@@ -11,19 +11,7 @@ jQuery(function($) {
     html.toggleClass('menu-active');
   };
 
-  $('#menu').on({
-    'click': function() {
-      menu();
-    }
-  });
-
-  $('.nav-menu').on({
-    'click': function() {
-      menu();
-    }
-  });
-
-  $('.nav-close').on({
+  $('.nav-close, .nav-close-icon, .nav-menu, #menu').on({
     'click': function() {
       menu();
     }
@@ -53,10 +41,12 @@ jQuery(function($) {
         '-webkit-transform': 'translate3d(0, ' + coverPosition + 'px, 0)',
         'transform': 'translate3d(0, ' + coverPosition + 'px, 0)'
       });
-      (viewport.scrollTop() < cover.height()) ? html.addClass('cover-active'): html.removeClass('cover-active');
+     (cover.height() > viewport.scrollTop()) ? html.addClass('cover-active'): html.removeClass('cover-active');
     }
   }
   prlx();
+
+  /* cover.css({ '-webkit-transform': 'translate3d(0, ' + coverPosition + 'px, 0)', 'transform': 'translate3d(0, ' + coverPosition + 'px, 0)' }); (viewport.scrollTop() &lt; cover.height()) ? html.addClass('cover-active'): html.removeClass('cover-active'); } } */
 
   viewport.on({
     'scroll': function() {
