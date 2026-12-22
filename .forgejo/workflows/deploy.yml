@@ -1,0 +1,31 @@
+name: Build Blog
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: codeberg-small
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install Pelican
+        run: pip install -r requirements.txt
+      - name: Copy stork ELF
+        run: |
+          chmod +x .tools/stork
+          echo "$(pwd)/.tools" >> "$GITHUB_PATH"
+          ls -la .tools/stork
+      - name: Checking stork 
+        run: |
+          which stork
+          stork --version                 # proves the right binary is picked up
+      - name: Build
+        run: make publish
+      - uses: https://codeberg.org/git-pages/action@v2
+        with:
+          site: https://${{ forge.repository_owner }}.codeberg.page/
+          token: ${{ forge.token }}
+          source: output/
